@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#EFD7A8">
+
+  <title>Request Account Deletion | Islamic Status Data</title>
+
+  <meta name="description" content="Request deletion of your Islamic Status Data account and associated personal data.">
+
+  <style>
+    :root {
+      --primary: #B12C22;
+      --primary-dark: #8F211B;
+      --primary-light: #D65A46;
+      --ink: #1A0308;
+      --muted: #756052;
+      --surface: #FFF9EC;
+      --background: #EFD7A8;
+      --border: #E2C89C;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 36px 16px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 10% 5%, rgba(255,255,255,.45), transparent 30%),
+        radial-gradient(circle at 95% 95%, rgba(177,44,34,.12), transparent 30%),
+        var(--background);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    /* BRAND LOGO */
+    .brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .logo {
+      width: 105px;
+      height: 105px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 25px;
+      background: #EFD7A8;
+      border: 2px solid rgba(177,44,34,.18);
+      box-shadow: 0 8px 22px rgba(60,20,10,.13);
+    }
+
+    .logo-icon {
+      color: #B12C22;
+      font-size: 27px;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .logo-islamic {
+      color: #1A0308;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+    }
+
+    .logo-data {
+      color: #B12C22;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 2px;
+      margin-top: 3px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 850;
+      letter-spacing: -.6px;
+      color: var(--ink);
+    }
+
+    .brand-tag {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* MAIN CARD */
+    .card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 18px 55px rgba(60,30,10,.12);
+    }
+
+    .hero {
+      padding: 32px 34px 26px;
+      color: white;
+      background: linear-gradient(
+        120deg,
+        #8F211B,
+        #B12C22 65%,
+        #D65A46
+      );
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #FFE3C8;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 5vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -.8px;
+    }
+
+    .hero p {
+      max-width: 550px;
+      margin: 12px 0 0;
+      color: #FFF0E6;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .content {
+      padding: 28px 34px 32px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .intro {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* FORM */
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #E3D2B6;
+      border-radius: 11px;
+      background: #FFFCF5;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(177,44,34,.12);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    /* BUTTONS */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 11px;
+      text-decoration: none;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .15s, filter .15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+
+    .email {
+      color: white;
+      background: var(--primary);
+    }
+
+    .whatsapp {
+      color: white;
+      background: #168B55;
+    }
+
+    /* CONTACT INFORMATION */
+    .contact-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .contact {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFF9EC;
+      color: var(--ink);
+      text-decoration: none;
+      min-width: 0;
+      transition: border .2s, transform .2s;
+    }
+
+    .contact:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .contact small {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .contact strong {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    /* PRIVACY NOTICE */
+    .notice {
+      margin-top: 24px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: #F9EED9;
+      border: 1px solid var(--border);
+      color: #665143;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .notice strong {
+      color: var(--ink);
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 18px 10px 0;
+      text-align: center;
+      color: #756052;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      .hero, .content {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .actions, .contact-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <!-- BRAND -->
+    <header class="brand">
+
+      <div class="logo" aria-label="Islamic Data Hub logo">
+        <span class="logo-icon">◉</span>
+        <span class="logo-islamic">ISLAMIC</span>
+        <span class="logo-data">DATA HUB</span>
+      </div>
+
+      <p class="brand-name">Islamic Status Data</p>
+
+      <p class="brand-tag">
+        Account and privacy support
+      </p>
+
+    </header>
+
+    <!-- MAIN CARD -->
+    <section class="card" aria-labelledby="page-title">
+
+      <div class="hero">
+
+        <p class="eyebrow">Privacy Request</p>
+
+        <h1 id="page-title">
+          Request Account Deletion
+        </h1>
+
+        <p>
+          You can contact our support team to request deletion
+          of your Islamic Status Data account and associated
+          personal data.
+        </p>
+
+      </div>
+
+      <div class="content">
+
+        <h2>How to submit your request</h2>
+
+        <p class="intro">
+          Enter the phone number or email address linked to
+          your Islamic Status Data account. Then choose email
+          or WhatsApp to send your request to our support team.
+          Please do not send your password, transaction PIN, or OTP.
+        </p>
+
+        <!-- DELETION FORM -->
+        <form id="deletionForm">
+
+          <label for="account">
+            Phone number or email linked to your account *
+          </label>
+
+          <input
+            id="account"
+            name="account"
+            type="text"
+            autocomplete="email"
+            required
+            placeholder="Enter your registered phone number or email"
+          >
+
+          <label for="details">
+            Additional information (optional)
+          </label>
+
+          <textarea
+            id="details"
+            name="details"
+            placeholder="You may add a short note to help us identify your account. Do not include your password, PIN or OTP."
+          ></textarea>
+
+          <div class="actions">
+
+            <button
+              class="btn email"
+              type="button"
+              id="emailBtn"
+            >
+              ✉ Send request by email
+            </button>
+
+            <button
+              class="btn whatsapp"
+              type="button"
+              id="whatsappBtn"
+            >
+              WhatsApp support
+            </button>
+
+          </div>
+
+        </form>
+
+        <!-- CONTACT INFORMATION -->
+        <div class="contact-row">
+
+          <a
+            class="contact"
+            href="mailto:sirajousmanone@gmail.com"
+          >
+            <small>SUPPORT EMAIL</small>
+            <strong>sirajousmanone@gmail.com</strong>
+          </a>
+
+          <a
+            class="contact"
+            href="tel:+2349043024170"
+          >
+            <small>PHONE SUPPORT</small>
+            <strong>+234 904 302 4170</strong>
+          </a>
+
+        </div>
+
+        <!-- PRIVACY NOTICE -->
+        <div class="notice">
+
+          <strong>What happens next?</strong>
+          <br>
+
+          Our support team will review your request and may
+          contact you to verify that you own the account.
+          Once verified, your account and associated personal
+          data will be deleted, except information we are
+          legally required or permitted to retain.
+
+          Any retained data will be handled according to
+          applicable legal requirements.
+
+          <br><br>
+
+          Submitting a request does not instantly delete
+          your account. Please do not share passwords,
+          transaction PINs, or one-time verification codes.
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      © <span id="year"></span>
+      Islamic Status Data. All rights reserved.
+
+    </footer>
+
+  </main>
+
+  <script>
+
+    const supportEmail = "sirajousmanone@gmail.com";
+    const whatsappNumber = "2349043024170";
+
+    function getRequestMessage() {
+
+      const account =
+        document.getElementById("account").value.trim();
+
+      const details =
+        document.getElementById("details").value.trim();
+
+      if (!account) {
+
+        document.getElementById("account").focus();
+
+        alert(
+          "Please enter the phone number or email linked to your account."
+        );
+
+        return null;
+      }
+
+      return [
+        "Hello Islamic Status Data Support,",
+        "",
+        "I would like to request the deletion of my Islamic Status Data account and associated personal data.",
+        "",
+        "Registered phone number or email: " + account,
+        details ? "Additional information: " + details : "",
+        "",
+        "Please let me know if you need any information to verify account ownership.",
+        "",
+        "Thank you."
+      ].filter(Boolean).join("\n");
+
+    }
+
+    // EMAIL REQUEST
+    document.getElementById("emailBtn")
+      .addEventListener("click", function () {
+
+        const message = getRequestMessage();
+
+        if (!message) return;
+
+        const subject = encodeURIComponent(
+          "Islamic Status Data Account Deletion Request"
+        );
+
+        window.location.href =
+          "mailto:" + supportEmail +
+          "?subject=" + subject +
+          "&body=" + encodeURIComponent(message);
+
+      });
+
+    // WHATSAPP REQUEST
+    document.getElementById("whatsappBtn")
+      .addEventListener("click", function () {
+
+        const message = getRequestMessage();
+
+        if (!message) return;
+
+        window.open(
+          "https://wa.me/" + whatsappNumber +
+          "?text=" + encodeURIComponent(message),
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+      });
+
+    // AUTOMATIC COPYRIGHT YEAR
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
